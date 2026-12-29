@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Blog — Reha Tuncer",
-  description: "Learning notes from DLH projects — machine learning, Python programming, and AI",
+  description: "Essays and practical guides on research workflows, web engineering, and applied AI.",
   alternates: { canonical: "/blog" },
 };
 

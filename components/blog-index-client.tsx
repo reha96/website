@@ -46,7 +46,7 @@ export default function BlogIndexClient({ posts, allTopics }: BlogIndexClientPro
         {/* Header */}
         <h1 className="text-3xl font-medium text-gray-800 dark:text-gray-100 mb-2">Blog</h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
-          Learning notes from DLH projects — machine learning, Python programming, and AI
+          Essays and practical guides on research workflows, web engineering, and applied AI.
         </p>
 
         {/* Filter Bar — Topics */}
@@ -59,12 +59,12 @@ export default function BlogIndexClient({ posts, allTopics }: BlogIndexClientPro
               <button
                 key={topic}
                 onClick={() => handleTopicClick(topic)}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 text-sm rounded-xl transition-all duration-200 ${
+                className={`inline-flex items-center gap-1 px-3 py-1.5 text-sm rounded-[2px] border border-[var(--color-border)] transition-all duration-200 ${
                   activeTopic === topic
                     ? "text-white"
                     : "bg-gray-100 dark:bg-charcoal-700 text-gray-700 dark:text-gray-300 hover:bg-glaucous-700 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white"
                 }`}
-                style={activeTopic === topic ? { backgroundColor: '#CC3D2A' } : undefined}
+                style={activeTopic === topic ? { backgroundColor: '#C83F2D' } : undefined}
               >
                 {topic}
                 <span className={`text-xs ${activeTopic === topic ? "text-white" : "text-gray-600 dark:text-gray-400"}`}>
@@ -75,7 +75,7 @@ export default function BlogIndexClient({ posts, allTopics }: BlogIndexClientPro
             {activeTopic && (
               <button
                 onClick={clearFilters}
-                className="px-2.5 py-1 text-xs font-medium rounded-md bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors"
+                className="px-2.5 py-1 text-xs font-medium rounded-[2px] bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors"
               >
                 ✕ Clear
               </button>
@@ -99,7 +99,7 @@ export default function BlogIndexClient({ posts, allTopics }: BlogIndexClientPro
                   <article key={post.slug}>
                     <Link
                       href={`/blog/${post.year}/${post.month}/${post.day}/${post.slug}`}
-                      className="block rounded-xl border border-gray-500 dark:border-charcoal-400 p-4 transition-all duration-200 hover:scale-[1.01] hover:shadow-md hover:border-glaucous-700 dark:hover:border-charcoal-500 bg-transparent hover:bg-gray-50/50 dark:hover:bg-charcoal-800/50"
+                      className="block p-4 consul-card consul-card-hover"
                     >
                       <div className="flex items-baseline gap-4">
                         <time

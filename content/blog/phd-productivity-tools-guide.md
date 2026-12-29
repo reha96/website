@@ -20,9 +20,6 @@ A comprehensive guide for PhD students to set up an efficient research workflow 
 4. [Overleaf + GitHub (Cloud Collaboration & Backup)](#4-overleaf--github-cloud-collaboration--backup)
 5. [Overleaf + Zotero Integration](#5-overleaf--zotero-integration-auto-sync-bibliography)
 6. [AI Tools + Zotero (Smart Literature Review)](#6-ai-tools--zotero-smart-literature-review-with-claudechatgpt)
-7. LaTeX Templates *(Coming Soon)*
-8. University Grammarly Premium *(Coming Soon)*
-9. edX Resources *(Coming Soon)*
 
 ---
 
@@ -586,19 +583,6 @@ What this does:
 - Use semantic search for concept-based queries, not just keywords
 - Keep Zotero running when using Claude for best performance
 - Add papers to Zotero as you research—Claude will find them immediately after database update
-
----
-
-## 7. LaTeX Templates
-
-**Coming Soon** — Templates for slides and thesis are being prepared.
-
----
-
-
-## 9. Online Resources
-
-**Coming Soon** — EdX, DLH and so on.
 
 ---
 

@@ -15,12 +15,14 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.rehatuncer.com'),
   title: 'Reha Tuncer',
-  description: 'Academic website — behavioral economics, web development, and reinforcement learning',
+  description: 'Economist & applied AI/UX builder — behavioral economics, human-computer interaction, and digital transformation in Luxembourg.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
-      { url: '/favicon-64.png', sizes: '64x64' },
-      { url: '/favicon-128.png', sizes: '128x128' },
+      { url: '/favicon-consul.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: light)' },
+      { url: '/favicon-justinian.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)' },
+      { url: '/favicon-consul-128.png', sizes: '128x128', media: '(prefers-color-scheme: light)' },
+      { url: '/favicon-128.png', sizes: '128x128', media: '(prefers-color-scheme: dark)' },
     ],
     apple: '/favicon-256.png',
   },

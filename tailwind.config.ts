@@ -14,56 +14,62 @@ const config: Config = {
         sans: ['Inter', 'Inter Fallback', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // ── "A Dictionary of Color Combinations" palette ──
-        // Light theme: light glaucous blue + coral red
+        // ── "Roman Consul" printmaking ink palette ──
+        // Indigo / slate scale (maps to existing glaucous-* utilities)
         glaucous: {
-          50:  '#EFF3F7',
-          100: '#DFE8EF',
-          200: '#BED1DF',
-          300: '#9DBACF',
-          400: '#7CA3BF',
-          500: '#789BB9', // light glaucous blue (primary)
-          600: '#5F829E',
-          700: '#4B6980',
-          800: '#385062',
-          900: '#243744',
+          50:  '#ECEEF4',
+          100: '#D8DCE9',
+          200: '#B8C0D6',
+          300: '#96A2BF',
+          400: '#75869E',
+          500: '#5E6B94',
+          600: '#4E587F',
+          700: '#3E476B',
+          800: '#2D3452',
+          900: '#1D2238',
         },
+        // Cinnabar vermilion accent (maps to existing coral-* utilities)
         coral: {
-          50:  '#FDF0EE',
-          100: '#FBE1DD',
-          200: '#F6C3BB',
-          300: '#F1A599',
-          400: '#EC8777',
-          500: '#E85D4A', // coral red (accent)
-          600: '#CC3D2A',
+          50:  '#FCEEEB',
+          100: '#F8D8D2',
+          200: '#F0B1A5',
+          300: '#E78978',
+          400: '#DF6651',
+          500: '#D64E38',
+          600: '#C83F2D',
           700: '#A33021',
-          800: '#7A2418',
-          900: '#52180F',
+          800: '#7D2418',
+          900: '#541810',
         },
-        // ── Warm dark theme (Claude-inspired) ──
+        // Obsidian / chalk neutrals (maps to existing charcoal-* utilities)
         charcoal: {
-          50:  '#F5F4F1',
-          100: '#E8E6DF',
-          200: '#D4D2CB',
-          300: '#A8A6A0',
-          400: '#6E6D68',
-          500: '#4A4A46',
-          600: '#333330',
-          700: '#2E2E2B',
-          800: '#242421',
-          900: '#1A1A17',
-          950: '#12120F',
+          50:  '#F2F2F0',
+          100: '#E5E6EA',
+          200: '#DBDCE2',
+          300: '#9CA4B8',
+          400: '#384057',
+          500: '#2D3346',
+          600: '#252A3A',
+          700: '#212431',
+          800: '#171922',
+          900: '#0E0E11',
+          950: '#08080A',
+        },
+        // Roman gold highlight
+        gold: {
+          DEFAULT: '#EAD14E',
+          500: '#EAD14E',
         },
         // Semantic aliases
         primary: {
-          light: '#789BB9',    // glaucous blue
-          dark: '#7BA0B5',     // warm blue for dark
-          DEFAULT: '#789BB9',
+          light: '#4E587F',
+          dark: '#75869E',
+          DEFAULT: '#4E587F',
         },
         accent: {
-          light: '#E85D4A',    // coral red
-          dark: '#E85D4A',     // coral red (same in both themes)
-          DEFAULT: '#E85D4A',
+          light: '#C83F2D',
+          dark: '#D64E38',
+          DEFAULT: '#C83F2D',
         },
       },
       backgroundImage: {

@@ -12,9 +12,15 @@ export interface BlogPostMeta {
  * - tags: 5-6 descriptive keywords
  * - topic: broader category for grouping
  *
- * To remove a post, comment out its entry. To add one, add a new entry.
+ * Remote DLH/Holberton curriculum posts have been unpublished and archived below.
  */
-export const BLOG_POSTS_CONFIG: Record<string, BlogPostMeta> = {
+export const BLOG_POSTS_CONFIG: Record<string, BlogPostMeta> = {};
+
+/**
+ * Archived remote DLH/Holberton blog post entries (unpublished from live site).
+ * Preserved here for reference; not fetched, built, indexed, or routed.
+ */
+const ARCHIVED_BLOG_POSTS_CONFIG: Record<string, BlogPostMeta> = {
   // ── dlh-machine_learning ──────────────────────────────────
 
   "dlh-machine-learning": {
@@ -222,3 +228,5 @@ export const BLOG_POSTS_CONFIG: Record<string, BlogPostMeta> = {
     topic: "Data Analysis",
   },
 };
+
+void ARCHIVED_BLOG_POSTS_CONFIG;

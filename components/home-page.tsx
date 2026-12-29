@@ -56,7 +56,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </h3>
             </Link>
             <p className="text-gray-800 dark:text-gray-200 mb-2">
-              Cherchye L, Saalens D, Tuncer R
+              Cherchye L, Saelens D, Tuncer R
             </p>
             <p className="text-gray-600 dark:text-gray-400 mb-3">
               2024. <span className="italic">Economica</span>, Vol. 91, Issue
@@ -64,17 +64,17 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             </p>
 
             <div className="flex flex-wrap gap-2 mb-3">
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Revealed Preference
               </span>
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Heterogeneity
               </span>
             </div>
 
             {/* Abstract section that shows/hides based on state */}
             {visibleAbstracts["paper1"] && (
-              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-xl border border-gray-500 dark:border-charcoal-400">
+              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-[2px] border border-gray-500 dark:border-charcoal-400">
                 <h4 className="text-sm font-semibold mb-2 dark:text-gray-200">Abstract</h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   {abstracts["paper1"]?.text ?? "Abstract not available."}
@@ -85,7 +85,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => toggleAbstract("paper1")}
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +105,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </button>
               <Link
                 href="https://osf.io/epbdq/"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -125,7 +125,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </Link>
               <Link
                 href="/RP.pdf"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -145,7 +145,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </Link>
               <Link
                 href="https://github.com/reha96/python_for_cplex"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -182,16 +182,16 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             </p>
 
             <div className="flex flex-wrap gap-2 mb-3">
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Scarcity
               </span>
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 User Experience
               </span>
             </div>
 
             {visibleAbstracts["paper2"] && (
-              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-xl border border-gray-500 dark:border-charcoal-400">
+              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-[2px] border border-gray-500 dark:border-charcoal-400">
                 <h4 className="text-sm font-semibold mb-2 dark:text-gray-200">Abstract</h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   {abstracts["paper2"]?.text ?? "Abstract not available."}
@@ -202,7 +202,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => toggleAbstract("paper2")}
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -222,7 +222,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </button>
               <Link
                 href="https://osf.io/xgdpm/"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -258,16 +258,16 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <p className="text-gray-600 dark:text-gray-400 mb-3">Tuncer R</p>
 
             <div className="flex flex-wrap gap-2 mb-3">
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Intertemporal Choice
               </span>
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 User Experience
               </span>
             </div>
 
             {visibleAbstracts["paper3"] && (
-              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-xl border border-gray-500 dark:border-charcoal-400">
+              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-[2px] border border-gray-500 dark:border-charcoal-400">
                 <h4 className="text-sm font-semibold mb-2 dark:text-gray-200">Abstract</h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   {
@@ -280,7 +280,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => toggleAbstract("paper3")}
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -300,7 +300,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </button>
               <Link
                 href="https://github.com/reha96/autoplay-clean"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -314,7 +314,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </Link>
               <Link
                 href="https://github.com/reha96/autoplay-clean/blob/main/writing/main.pdf"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -343,17 +343,17 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <p className="text-gray-600 dark:text-gray-400 mb-3">Díaz J, Munoz M, Reuben E, Tuncer R</p>
 
             <div className="flex flex-wrap gap-2 mb-3">
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Human Capital
               </span>
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Contact Theory
               </span>
             </div>
 
             {/* Abstract section that shows/hides based on state */}
             {visibleAbstracts["paper4"] && (
-              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-xl border border-gray-500 dark:border-charcoal-400">
+              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-[2px] border border-gray-500 dark:border-charcoal-400">
                 <h4 className="text-sm font-semibold mb-2 dark:text-gray-200">Abstract</h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   {
@@ -366,7 +366,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => toggleAbstract("paper4")}
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -386,7 +386,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </button>
               <Link
                 href="https://github.com/reha96/skills-clean"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -400,7 +400,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </Link>
               <Link
                 href="https://github.com/reha96/skills-clean/blob/main/writing/current/manuscript.pdf"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -428,17 +428,17 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <p className="text-gray-600 dark:text-gray-400 mb-3">Munoz M, Reuben E, Tuncer R</p>
 
             <div className="flex flex-wrap gap-2 mb-3">
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Social Capital
               </span>
-              <span className="px-2 py-1 text-sm rounded-md bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
+              <span className="px-2 py-1 text-sm rounded-[2px] bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400 transition-colors">
                 Inequality
               </span>
             </div>
 
             {/* Abstract section that shows/hides based on state */}
             {visibleAbstracts["paper5"] && (
-              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-xl border border-gray-500 dark:border-charcoal-400">
+              <div className="my-4 p-4 bg-white dark:bg-charcoal-900 rounded-[2px] border border-gray-500 dark:border-charcoal-400">
                 <h4 className="text-sm font-semibold mb-2 dark:text-gray-200">Abstract</h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   {
@@ -451,7 +451,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => toggleAbstract("paper5")}
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -471,7 +471,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </button>
               <Link
                 href="https://github.com/reha96/icfes-referrals-clean"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -485,7 +485,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
               </Link>
               <Link
                 href="https://github.com/reha96/icfes-referrals-clean/blob/main/writing/manuscript.pdf"
-                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-lg hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
+                className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

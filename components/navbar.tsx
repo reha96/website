@@ -42,10 +42,10 @@ export default function Navbar() {
   const navItems = [
     { href: "/", label: "Home" },
     { href: "/academic", label: "Academic" },
+    { href: "/projects", label: "Projects" },
     { href: "/blog", label: "Blog" },
     { href: "/til", label: "TIL" },
     { href: "/tags", label: "Tags" },
-    { href: "#", label: "Projects", disabled: true },
   ];
 
   const isActive = (href: string) => {
@@ -55,47 +55,43 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-white/90 dark:bg-charcoal-900/90 backdrop-blur border-b border-gray-500 dark:border-charcoal-400">
+      <nav className="sticky top-0 z-50 bg-[#F2F2F0]/95 dark:bg-[#111218]/95 backdrop-blur border-b-[1.5px] border-[#0F0F12] dark:border-[#384057]">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between h-14">
-            {/* Logo / Name — text hidden on mobile, visible md+ */}
+            {/* Logo / Name — Consul mark in light, Justinian Slate mark in dark */}
             <Link
               href="/"
-              className="flex items-center gap-2 text-lg font-medium text-gray-800 dark:text-gray-100 hover:text-gray-600 dark:hover:text-gray-300 transition-colors shrink-0"
+              className="flex items-center gap-2.5 text-lg font-medium text-[#0F0F12] dark:text-[#F2F2F0] hover:opacity-80 transition-opacity shrink-0"
             >
               <Image
-                src="/favicon.ico"
+                src="/favicon-consul.svg"
                 alt=""
                 width={24}
                 height={24}
-                className="w-5 h-5 rounded"
+                className="w-6 h-6 rounded-[2px] dark:hidden"
               />
-              <span className="hidden md:inline">Reha Tuncer</span>
+              <Image
+                src="/favicon-justinian.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="w-6 h-6 rounded-[2px] hidden dark:block"
+              />
+              <span className="hidden md:inline font-serif font-semibold tracking-tight">Reha Tuncer</span>
             </Link>
 
             {/* Desktop Nav Links (md+) */}
             <div className="hidden md:flex items-center space-x-0.5">
               {navItems.map((item) => {
                 const active = isActive(item.href);
-                if (item.disabled) {
-                  return (
-                    <span
-                      key={item.label}
-                      className="px-2.5 py-1.5 text-sm text-gray-500 dark:text-gray-500 cursor-not-allowed rounded-md"
-                      title="Coming soon"
-                    >
-                      {item.label}
-                    </span>
-                  );
-                }
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative px-2.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-200 nav-link ${
+                    className={`relative px-2.5 py-1.5 text-sm font-medium rounded-[2px] transition-colors duration-200 nav-link ${
                       active
-                        ? "text-glaucous-700 dark:text-coral-400 nav-link-active"
-                        : "text-gray-600 dark:text-gray-400 hover:text-glaucous-700 dark:hover:text-coral-400"
+                        ? "text-[#C83F2D] dark:text-[#D64E38] nav-link-active"
+                        : "text-[#434754] dark:text-[#A6AEBF] hover:text-[#0F0F12] dark:hover:text-[#F2F2F0]"
                     }`}
                   >
                     {item.label}
@@ -106,7 +102,7 @@ export default function Navbar() {
               {/* Search trigger */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="p-2 rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-charcoal-700 text-gray-600 dark:text-gray-400"
+                className="p-2 rounded-[2px] transition-colors hover:bg-[#E5E6EA] dark:hover:bg-[#212431] text-[#434754] dark:text-[#A6AEBF]"
                 aria-label="Search (Command K)"
                 title="Search (Command K)"
               >
@@ -122,7 +118,7 @@ export default function Navbar() {
             <div className="flex md:hidden items-center gap-1">
               <button
                 onClick={() => setSearchOpen(true)}
-                className="p-2 rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-charcoal-700 text-gray-600 dark:text-gray-400"
+                className="p-2 rounded-[2px] transition-colors hover:bg-[#E5E6EA] dark:hover:bg-[#212431] text-[#434754] dark:text-[#A6AEBF]"
                 aria-label="Search (⌘K)"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -133,7 +129,7 @@ export default function Navbar() {
               {/* Hamburger button */}
               <button
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="p-2 rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-charcoal-700 text-gray-600 dark:text-gray-400"
+                className="p-2 rounded-[2px] transition-colors hover:bg-[#E5E6EA] dark:hover:bg-[#212431] text-[#434754] dark:text-[#A6AEBF]"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu-panel"
@@ -158,35 +154,24 @@ export default function Navbar() {
           className={`md:hidden mobile-menu ${mobileMenuOpen ? "mobile-menu-open" : ""}`}
         >
           <div className="mobile-menu-inner">
-            <div className="max-w-4xl mx-auto px-4 py-3 space-y-1 border-t border-gray-500 dark:border-charcoal-400 bg-white/95 dark:bg-charcoal-900/95 backdrop-blur">
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-                if (item.disabled) {
-                  return (
-                    <span
-                      key={item.label}
-                      className="block px-3 py-2.5 text-sm text-gray-500 dark:text-gray-500 rounded-md"
-                    >
-                      {item.label}
-                      <span className="ml-2 text-xs text-gray-500 dark:text-gray-500">— coming soon</span>
-                    </span>
-                  );
-                }
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-3 py-2.5 text-sm font-medium rounded-md transition-colors duration-150 ${
-                    active
-                      ? "bg-glaucous-50 dark:bg-charcoal-700 text-glaucous-700 dark:text-coral-400"
-                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-charcoal-700"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+            <div className="max-w-4xl mx-auto px-4 py-3 space-y-1 border-t-[1.5px] border-[#0F0F12] dark:border-[#384057] bg-[#F2F2F0]/98 dark:bg-[#111218]/98 backdrop-blur">
+              {navItems.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block px-3 py-2.5 text-sm font-medium rounded-[2px] transition-colors duration-150 ${
+                      active
+                        ? "bg-[#E5E6EA] dark:bg-[#212431] text-[#C83F2D] dark:text-[#D64E38]"
+                        : "text-[#0F0F12] dark:text-[#F2F2F0] hover:bg-[#E5E6EA] dark:hover:bg-[#171922]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -195,7 +180,7 @@ export default function Navbar() {
       {/* Mobile menu overlay */}
       {mobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 top-14 z-40 bg-black/20 backdrop-blur-sm"
+          className="md:hidden fixed inset-0 top-14 z-40 bg-black/25 backdrop-blur-sm"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}

@@ -51,8 +51,8 @@ function extractDateFromHtml(filePath: string): string | null {
 function getPriority(url: string): number {
   if (url === "/") return 1.0;
   if (url === "/blog") return 0.9;
+  if (url === "/projects" || url === "/academic") return 0.8;
   if (url.startsWith("/blog/")) return 0.8;
-  if (url === "/academic") return 0.7;
   if (url === "/tags" || url === "/til") return 0.6;
   if (url.startsWith("/tags/") || url.startsWith("/til/")) return 0.5;
   return 0.5;
