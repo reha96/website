@@ -19,10 +19,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
-      { url: '/favicon-consul.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: light)' },
-      { url: '/favicon-justinian.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)' },
-      { url: '/favicon-consul-128.png', sizes: '128x128', media: '(prefers-color-scheme: light)' },
-      { url: '/favicon-128.png', sizes: '128x128', media: '(prefers-color-scheme: dark)' },
+      { url: '/favicon-justinian.svg', type: 'image/svg+xml' },
+      { url: '/favicon-128.png', sizes: '128x128' },
     ],
     apple: '/favicon-256.png',
   },

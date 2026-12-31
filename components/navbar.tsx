@@ -58,24 +58,17 @@ export default function Navbar() {
       <nav className="sticky top-0 z-50 bg-[#F2F2F0]/95 dark:bg-[#111218]/95 backdrop-blur border-b-[1.5px] border-[#0F0F12] dark:border-[#384057]">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between h-14">
-            {/* Logo / Name — Consul mark in light, Justinian Slate mark in dark */}
+            {/* Logo / Name */}
             <Link
               href="/"
               className="flex items-center gap-2.5 text-lg font-medium text-[#0F0F12] dark:text-[#F2F2F0] hover:opacity-80 transition-opacity shrink-0"
             >
               <Image
-                src="/favicon-consul.svg"
-                alt=""
-                width={24}
-                height={24}
-                className="w-6 h-6 rounded-[2px] dark:hidden"
-              />
-              <Image
                 src="/favicon-justinian.svg"
                 alt=""
                 width={24}
                 height={24}
-                className="w-6 h-6 rounded-[2px] hidden dark:block"
+                className="w-6 h-6 rounded-[2px]"
               />
               <span className="hidden md:inline font-serif font-semibold tracking-tight">Reha Tuncer</span>
             </Link>

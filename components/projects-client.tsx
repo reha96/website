@@ -11,20 +11,10 @@ interface LoopSlide {
 
 const LOOP_SLIDES: LoopSlide[] = [
   { src: "/projects/loop/slide-01.webp", alt: "LOOP title slide: Learning Offer Optimization Platform", label: "Title" },
-  { src: "/projects/loop/slide-02.webp", alt: "Team Members and Individual Contributions", label: "Team & Roles" },
   { src: "/projects/loop/slide-03.webp", alt: "Project Overview and Scope", label: "Overview & Scope" },
-  { src: "/projects/loop/slide-04.webp", alt: "Problem Statement and Objectives", label: "Problem & Objectives" },
   { src: "/projects/loop/slide-05.webp", alt: "Proposed Solution and Key Features", label: "Solution & Features" },
-  { src: "/projects/loop/slide-06.webp", alt: "Requirements and Analysis", label: "Requirements" },
   { src: "/projects/loop/slide-07.webp", alt: "System Design and Architecture", label: "Architecture" },
-  { src: "/projects/loop/slide-08.webp", alt: "Technology Stack", label: "Tech Stack" },
-  { src: "/projects/loop/slide-09.webp", alt: "Implementation: Six Weekly Cycles", label: "Six Weekly Cycles" },
-  { src: "/projects/loop/slide-10.webp", alt: "Implementation: How We Worked", label: "How We Worked" },
-  { src: "/projects/loop/slide-11.webp", alt: "Testing across local, GitHub, and live environments", label: "Testing" },
-  { src: "/projects/loop/slide-12.webp", alt: "Live Demo walkthrough", label: "Live Demo" },
   { src: "/projects/loop/slide-13.webp", alt: "Results across 843 courses and 6 LLMs", label: "Results" },
-  { src: "/projects/loop/slide-14.webp", alt: "Conclusion and Future Work", label: "Conclusion" },
-  { src: "/projects/loop/slide-15.webp", alt: "Closing slide: AI Academy first cohort", label: "Closing" },
 ];
 const LOOP_DECK_PDF = "/projects/loop/loop-presentation.pdf";
 
@@ -74,43 +64,14 @@ export default function ProjectsClient() {
 
         {/* ── CDEL BEFORE / AFTER SLIDER ── */}
         <section id="cdel" className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-2">
-              <h2 className="font-serif text-2xl md:text-3xl font-semibold text-[var(--color-text)]">
-                Chaîne de l&apos;Espoir Luxembourg (CDEL)
-              </h2>
-              <p className="text-sm text-[var(--color-text-secondary)] max-w-xl">
-                Drag the divider to compare the legacy Wix landing page with the redesigned
-                bilingual (FR/EN) site.
-              </p>
-            </div>
-
-            {/* Preset Controls */}
-            <div className="flex items-center gap-1.5 font-mono text-xs">
-              {[
-                { label: "Legacy (0%)", val: 0 },
-                { label: "Split (50%)", val: 50 },
-                { label: "Redesigned (100%)", val: 100 },
-              ].map((preset) => {
-                const active = split === preset.val;
-                return (
-                  <button
-                    key={preset.val}
-                    type="button"
-                    onClick={() => setSplit(preset.val)}
-                    className="consul-btn px-2.5 py-1 cursor-pointer"
-                    style={{
-                      backgroundColor: active
-                        ? "var(--color-text)"
-                        : "var(--color-bg-secondary)",
-                      color: active ? "var(--color-bg)" : "var(--color-text)",
-                    }}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="space-y-2">
+            <h2 className="font-serif text-2xl md:text-3xl font-semibold text-[var(--color-text)]">
+              Chaîne de l&apos;Espoir Luxembourg (CDEL)
+            </h2>
+            <p className="text-sm text-[var(--color-text-secondary)] max-w-xl">
+              Drag the divider to compare the legacy Wix landing page with the redesigned
+              bilingual (FR/EN) site.
+            </p>
           </div>
 
           {/* Interactive Before/After Comparison */}
