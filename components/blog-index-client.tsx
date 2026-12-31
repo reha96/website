@@ -46,7 +46,7 @@ export default function BlogIndexClient({ posts, allTopics }: BlogIndexClientPro
         {/* Header */}
         <h1 className="text-3xl font-medium text-gray-800 dark:text-gray-100 mb-2">Blog</h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
-          Essays and practical guides on research workflows, web engineering, and applied AI.
+          Notes and guides on research workflows, web development, and applied AI.
         </p>
 
         {/* Filter Bar — Topics */}

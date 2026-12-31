@@ -22,24 +22,19 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
     <main className="flex min-h-screen flex-col items-center">
       {/* Main content container */}
       <div className="w-full max-w-4xl px-6 py-8 md:py-12">
-        {/* Academic Header — minimal */}
-        <div className="mb-12 text-sm text-gray-600 dark:text-[var(--color-text-secondary)] flex flex-wrap items-center gap-x-4 gap-y-1">
-          <Link
-            href="https://hci.uni.lu/reha-tuncer/"
-            className="font-medium underline underline-offset-2"
-            style={{ color: 'var(--color-link)' }}
-          >
-            University of Luxembourg
-          </Link>
-          <span>·</span>
-          <Link
+        {/* Academic Header */}
+        <header className="mb-12 flex flex-wrap items-baseline justify-between gap-4 border-b consul-rule pb-4">
+          <h1 className="font-serif text-3xl font-semibold text-[var(--color-text)]">
+            Academic
+          </h1>
+          <a
             href="/CV_RT.pdf"
-            className="font-medium underline underline-offset-2"
+            className="text-sm font-medium underline underline-offset-2"
             style={{ color: 'var(--color-link)' }}
           >
             Academic CV
-          </Link>
-        </div>
+          </a>
+        </header>
 
         {/* Published Papers Section */}
         <div className="mb-16">
@@ -123,7 +118,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
                 </svg>
                 Data & Code
               </Link>
-              <Link
+              <a
                 href="/RP.pdf"
                 className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"
               >
@@ -142,7 +137,7 @@ export default function HomePage({ abstracts }: { abstracts: Record<string, Pape
                   />
                 </svg>
                 Preprint
-              </Link>
+              </a>
               <Link
                 href="https://github.com/reha96/python_for_cplex"
                 className="flex items-center px-3 py-1 bg-gray-200 dark:bg-charcoal-700 text-sm text-gray-700 dark:text-gray-300 rounded-[2px] hover:bg-glaucous-800 hover:text-white dark:hover:bg-coral-600 dark:hover:text-white transition-colors"

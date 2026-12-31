@@ -9,36 +9,83 @@ const ThemeContext = createContext<{
   toggle: () => void;
 }>({ theme: "light", toggle: () => {} });
 
+function getSystemTheme(): Theme {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getStoredTheme(): Theme | null {
+  try {
+    const stored = localStorage.getItem("theme");
+    return stored === "dark" || stored === "light" ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyThemeToDom(resolved: Theme, stored: Theme | null) {
+  document.documentElement.classList.toggle("dark", resolved === "dark");
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) {
+    meta.setAttribute("content", stored ?? "light dark");
+  }
+}
+
 /**
  * Provides theme context and manages dark/light mode state.
- * Reads initial preference from localStorage, falls back to system preference.
+ * Follows system preference by default; persists manual overrides without
+ * stripping the pre-paint dark class during hydration.
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored === "dark" || stored === "light") {
-      setTheme(stored);
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      setTheme("dark");
-    }
-    setMounted(true);
+    const sync = () => {
+      const stored = getStoredTheme();
+      const resolved = stored ?? getSystemTheme();
+      setTheme(resolved);
+      applyThemeToDom(resolved, stored);
+    };
+
+    sync();
+
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onMediaChange = () => {
+      if (getStoredTheme() === null) {
+        sync();
+      }
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === "theme") {
+        sync();
+      }
+    };
+
+    mq.addEventListener("change", onMediaChange);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      mq.removeEventListener("change", onMediaChange);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+  const toggle = () => {
+    const system = getSystemTheme();
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    const stored: Theme | null = next === system ? null : next;
 
-  const toggle = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    try {
+      if (stored === null) {
+        localStorage.removeItem("theme");
+      } else {
+        localStorage.setItem("theme", stored);
+      }
+    } catch {
+      // Apply the chosen theme even if storage is unavailable
+    }
 
-  // Prevent flash of wrong theme by rendering nothing until mounted
-  if (!mounted) {
-    return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
-  }
+    setTheme(next);
+    applyThemeToDom(next, stored);
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggle }}>

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { getAllTils, getTilTopics } from "@/lib/til";
 
 export const metadata: Metadata = {
-  title: "TIL — Reha Tuncer",
-  description: "Today I Learned — short notes on things I've discovered",
+  title: "TIL | Reha Tuncer",
+  description: "Today I Learned: short notes on things I've discovered",
   alternates: { canonical: "/til" },
 };
 
@@ -20,7 +20,7 @@ export default function TilIndexPage() {
       <div className="max-w-4xl mx-auto px-6 py-8 md:py-12">
         <h1 className="text-3xl font-medium text-gray-800 dark:text-gray-100 mb-1">Today I Learned</h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
-          Short notes on things I&apos;ve discovered — {tils.length} TILs so far
+          Short notes on things I&apos;ve learned ({tils.length} entries so far)
         </p>
 
         {/* Topics sidebar-style grid */}

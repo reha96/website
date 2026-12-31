@@ -15,7 +15,7 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { topic } = await params;
   return {
-    title: `TIL: ${topic} — Reha Tuncer`,
+    title: `TIL: ${topic} | Reha Tuncer`,
     description: `Today I Learned entries about ${topic}`,
     alternates: { canonical: `/til/${topic}` },
   };

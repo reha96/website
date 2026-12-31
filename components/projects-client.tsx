@@ -4,88 +4,36 @@ import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
 
 interface LoopSlide {
-  tag: string;
+  src: string;
+  alt: string;
   label: string;
-  accent: string;
-  kicker: string;
-  title: string;
-  body: string;
-  caption: string;
-  items?: { label: string; detail: string; color: string }[];
-  diagram?: boolean;
-  /** Optional exported slide image path (e.g. "/projects/loop-slide-01.webp") */
-  image?: string;
-  imageAlt?: string;
 }
 
-const LOOP_SLIDES: LoopSlide[] = [
-  {
-    tag: "SLIDE 01",
-    label: "800+ Course Catalog",
-    accent: "#C83F2D",
-    kicker: "01 // 800+ COURSE CATALOG CHALLENGE",
-    title: "Helping non-technical training staff review and sharpen 800+ offers.",
-    body: "As DLH's course catalog scaled past 800 entries, inconsistent wording, missing prerequisites, and bilingual drift made manual QA slow for training managers.",
-    caption: "01 / 04 — Scoping the catalog quality problem with DLH training managers.",
-    items: [
-      { label: "800+", detail: "Course offers in scope", color: "#EAD14E" },
-      { label: "FR / EN", detail: "Bilingual clarity", color: "#C83F2D" },
-      { label: "3-Person", detail: "Cross-functional team", color: "#899BB5" },
-    ],
-  },
-  {
-    tag: "SLIDE 02",
-    label: "Managers ↔ IT Bridge",
-    accent: "#75869E",
-    kicker: "02 // BRIDGING TRAINING MANAGERS & IT",
-    title: "Turning interviews into formal review rules engineers could ship.",
-    body: "Ran structured interviews with non-technical training managers, translating implicit quality judgment into explicit rubrics, edge cases, and testable specs shared with DLH's IT team.",
-    caption: "02 / 04 — Human-centered requirements bridging domain experts and engineering.",
-    diagram: true,
-  },
-  {
-    tag: "SLIDE 03",
-    label: "Review Pipeline",
-    accent: "#EAD14E",
-    kicker: "03 // HUMAN-IN-THE-LOOP AI REVIEW PIPELINE",
-    title: "AI flags clarity gaps and drafts edits — staff keep the final call.",
-    body: "Instead of automating catalog publication blindly, the platform surfaces concrete suggestions side-by-side so training managers verify, tweak, or reject every proposed change.",
-    caption: "03 / 04 — Keeping accountability and editorial control with human reviewers.",
-    items: [
-      { label: "01. Audit", detail: "Structured rubric checks", color: "#899BB5" },
-      { label: "02. Suggest", detail: "Targeted draft edits", color: "#C83F2D" },
-      { label: "03. Verify", detail: "Human sign-off required", color: "#EAD14E" },
-    ],
-  },
-  {
-    tag: "SLIDE 04",
-    label: "FR/EN Assistant Audit",
-    accent: "#C83F2D",
-    kicker: "04 // BILINGUAL FR/EN AI ASSISTANT AUDIT",
-    title: "Evaluating reliability, missing knowledge, usability, and data safety.",
-    body: "Systematically tested the bilingual (FR/EN) course assistant to catch knowledge gaps, friction in learner phrasing, and confidentiality issues before wider rollout.",
-    caption: "04 / 04 — Accessibility, reliability, and safety evaluation across FR and EN.",
-    items: [
-      { label: "Clarity", detail: "Plain-language outputs", color: "#EAD14E" },
-      { label: "Coverage", detail: "Missing knowledge flags", color: "#899BB5" },
-      { label: "Safety", detail: "Privacy & data checks", color: "#C83F2D" },
-    ],
-  },
-];
+/**
+ * Real exported slide images from Reha's LOOP presentation deck.
+ * Populated from the copy repo once exported into public/projects/loop/.
+ */
+const LOOP_SLIDES: LoopSlide[] = [];
+const LOOP_DECK_PDF: string | null = null;
 
 export default function ProjectsClient() {
   const [split, setSplit] = useState(50);
   const [slideIdx, setSlideIdx] = useState(0);
 
+  const hasLoopSlides = LOOP_SLIDES.length > 0;
+
   const prevSlide = useCallback(() => {
+    if (!hasLoopSlides) return;
     setSlideIdx((i) => (i - 1 + LOOP_SLIDES.length) % LOOP_SLIDES.length);
-  }, []);
+  }, [hasLoopSlides]);
 
   const nextSlide = useCallback(() => {
+    if (!hasLoopSlides) return;
     setSlideIdx((i) => (i + 1) % LOOP_SLIDES.length);
-  }, []);
+  }, [hasLoopSlides]);
 
   useEffect(() => {
+    if (!hasLoopSlides) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
@@ -94,46 +42,34 @@ export default function ProjectsClient() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [prevSlide, nextSlide]);
+  }, [hasLoopSlides, prevSlide, nextSlide]);
 
-  const activeSlide = LOOP_SLIDES[slideIdx];
+  const activeSlide = hasLoopSlides ? LOOP_SLIDES[slideIdx] : null;
 
   return (
     <main className="min-h-screen">
       <div className="max-w-4xl mx-auto px-6 py-10 md:py-14 space-y-14">
         {/* Page Header */}
         <header className="space-y-2 border-b consul-rule pb-6">
-          <div
-            className="font-mono text-xs uppercase tracking-widest"
-            style={{ color: "var(--color-accent)" }}
-          >
-            Selected Builds
-          </div>
           <h1 className="font-serif text-3xl md:text-4xl font-semibold text-[var(--color-text)]">
             Projects
           </h1>
           <p className="text-sm md:text-base text-[var(--color-text-secondary)] max-w-2xl">
-            Digital transformations, human-centered AI tools, and applied ML prototypes — built at
-            the intersection of behavioral economics and web engineering.
+            Web applications, AI prototypes, and machine learning projects built at the Digital
+            Learning Hub and for NGOs in Luxembourg.
           </p>
         </header>
 
-        {/* ── PROJECT 01: CDEL BEFORE / AFTER SLIDER ── */}
+        {/* ── CDEL BEFORE / AFTER SLIDER ── */}
         <section id="cdel" className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2">
-              <span
-                className="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 font-semibold rounded-[2px]"
-                style={{ backgroundColor: "#C83F2D", color: "#F7F7F5" }}
-              >
-                Project 01 · NGO Web Transformation · Jun 2026 – Present
-              </span>
               <h2 className="font-serif text-2xl md:text-3xl font-semibold text-[var(--color-text)]">
                 Chaîne de l&apos;Espoir Luxembourg (CDEL)
               </h2>
               <p className="text-sm text-[var(--color-text-secondary)] max-w-xl">
-                Drag the divider to compare the live legacy Wix landing page against the redesigned
-                bilingual (FR/EN) experience.
+                Drag the divider to compare the legacy Wix landing page with the redesigned
+                bilingual (FR/EN) site.
               </p>
             </div>
 
@@ -174,7 +110,7 @@ export default function ProjectsClient() {
               backgroundColor: "#0E0E11",
             }}
           >
-            {/* AFTER (Base layer — right side) */}
+            {/* AFTER (Base layer, right side) */}
             <div className="absolute inset-0">
               <Image
                 src="/projects/cdel-after.webp"
@@ -188,11 +124,11 @@ export default function ProjectsClient() {
                 className="absolute bottom-3 right-3 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider rounded-[2px] border border-white/20"
                 style={{ backgroundColor: "rgba(14, 14, 17, 0.88)", color: "#F2F2F0" }}
               >
-                AFTER · REDESIGNED (FR/EN)
+                AFTER: REDESIGNED (FR/EN)
               </span>
             </div>
 
-            {/* BEFORE (Clipped top layer — left side) */}
+            {/* BEFORE (Clipped top layer, left side) */}
             <div
               className="absolute inset-0"
               style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
@@ -209,7 +145,7 @@ export default function ProjectsClient() {
                 className="absolute bottom-3 left-3 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider rounded-[2px] border border-white/20"
                 style={{ backgroundColor: "rgba(200, 63, 45, 0.92)", color: "#F7F7F5" }}
               >
-                BEFORE · LEGACY WIX
+                BEFORE: LEGACY WIX
               </span>
             </div>
 
@@ -244,10 +180,10 @@ export default function ProjectsClient() {
 
           <div className="space-y-3">
             <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-              Communications and web engineering overhaul for Luxembourg&apos;s pediatric surgical
-              humanitarian NGO — replacing a cluttered legacy Wix site with an accessible bilingual
-              (FR/EN) platform, a custom <code>/admin</code> news and mission publishing workflow,
-              clearer donation and host-family journeys, and strict beneficiary privacy.
+              Volunteer website redesign for Chaîne de l&apos;Espoir Luxembourg, a pediatric
+              surgical NGO. Replaces the legacy Wix site with a bilingual (FR/EN) web application,
+              an <code>/admin</code> dashboard for publishing news and missions, clearer donation
+              and host-family pages, and automated tests.
             </p>
             <div className="flex flex-wrap gap-3 text-xs font-mono">
               <a
@@ -275,51 +211,62 @@ export default function ProjectsClient() {
           </div>
         </section>
 
-        {/* ── PROJECT 02: LOOP RECAP + 16:9 PROJECTOR DECK ── */}
+        {/* ── LOOP ── */}
         <section id="loop" className="space-y-5 pt-10 border-t consul-rule">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="space-y-2">
-              <span
-                className="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 font-semibold rounded-[2px]"
-                style={{ backgroundColor: "#4E587F", color: "#F7F7F5" }}
-              >
-                Project 02 · Digital Learning Hub · 2026
-              </span>
               <h2 className="font-serif text-2xl md:text-3xl font-semibold text-[var(--color-text)]">
-                LOOP — Learning Offer Optimization Platform
+                LOOP: Learning Offer Optimization Platform
               </h2>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs">
-              <button
-                type="button"
-                onClick={prevSlide}
-                className="consul-btn px-3 py-1.5 cursor-pointer"
-                style={{
-                  backgroundColor: "var(--color-bg-secondary)",
-                  color: "var(--color-text)",
-                }}
-              >
-                ← Prev
-              </button>
-              <span className="px-2 tabular-nums text-[var(--color-text)]">
-                {String(slideIdx + 1).padStart(2, "0")} / {String(LOOP_SLIDES.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                onClick={nextSlide}
-                className="consul-btn px-3 py-1.5 cursor-pointer"
-                style={{
-                  backgroundColor: "var(--color-bg-secondary)",
-                  color: "var(--color-text)",
-                }}
-              >
-                Next →
-              </button>
-            </div>
+            {hasLoopSlides && (
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  className="consul-btn px-3 py-1.5 cursor-pointer"
+                  style={{
+                    backgroundColor: "var(--color-bg-secondary)",
+                    color: "var(--color-text)",
+                  }}
+                >
+                  ← Prev
+                </button>
+                <span className="px-2 tabular-nums text-[var(--color-text)]">
+                  {String(slideIdx + 1).padStart(2, "0")} /{" "}
+                  {String(LOOP_SLIDES.length).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  className="consul-btn px-3 py-1.5 cursor-pointer"
+                  style={{
+                    backgroundColor: "var(--color-bg-secondary)",
+                    color: "var(--color-text)",
+                  }}
+                >
+                  Next →
+                </button>
+                {LOOP_DECK_PDF && (
+                  <a
+                    href={LOOP_DECK_PDF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="consul-btn px-3 py-1.5 font-semibold"
+                    style={{
+                      backgroundColor: "var(--color-text)",
+                      color: "var(--color-bg)",
+                    }}
+                  >
+                    Open PDF ↗
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
-          {/* Factual 3-Column Recap Strip */}
+          {/* Factual 3-Column Summary Strip */}
           <div
             className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 border-[1.5px] rounded-[2px]"
             style={{
@@ -335,8 +282,8 @@ export default function ProjectsClient() {
                 Role &amp; Team
               </div>
               <p className="text-[var(--color-text-secondary)]">
-                Led a 3-person team as Pedagogical Lead in AI &amp; ML at DLH, bridging
-                non-technical training managers and IT.
+                Project lead for a 3-developer team under advisor Nicolas Guelfi at DLH (Oct–Dec
+                2026), working between training managers and IT.
               </p>
             </div>
             <div className="space-y-1 text-xs leading-relaxed">
@@ -344,285 +291,122 @@ export default function ProjectsClient() {
                 className="font-mono uppercase tracking-wider font-semibold"
                 style={{ color: "var(--color-primary)" }}
               >
-                Problem &amp; Scale
+                Scope
               </div>
               <p className="text-[var(--color-text-secondary)]">
-                Formalized interview findings into structured review guidelines to clarify and
-                improve <strong className="text-[var(--color-text)]">800+ course offerings</strong>.
+                Interviewed DLH training managers and turned their quality criteria into structured
+                validation rules covering over{" "}
+                <strong className="text-[var(--color-text)]">800 course offers</strong>.
               </p>
             </div>
             <div className="space-y-1 text-xs leading-relaxed">
               <div className="font-mono uppercase tracking-wider font-semibold text-[var(--color-text)]">
-                Human-in-the-Loop AI
+                Workflow
               </div>
               <p className="text-[var(--color-text-secondary)]">
-                Designed an AI-assisted review workflow with human sign-off, and audited a
-                bilingual (FR/EN) course assistant for clarity, missing knowledge, and data safety.
+                Automated Odoo data workflows with deterministic rules, LLMs, and RAG so staff can
+                review and verify suggested course rewrites.
               </p>
             </div>
           </div>
 
-          {/* 16:9 Projector Deck Stage */}
-          <div
-            className="rounded-[2px] overflow-hidden"
-            style={{
-              border: "1.5px solid var(--color-border)",
-              boxShadow: "var(--shadow-ink)",
-            }}
-          >
-            <div
-              className="projector-stage-bg relative aspect-[16/9] p-6 sm:p-10 flex flex-col justify-between"
-              style={{ backgroundColor: "#12141E", color: "#F5F5F3" }}
-            >
-              {activeSlide.image ? (
-                <Image
-                  src={activeSlide.image}
-                  alt={activeSlide.imageAlt || activeSlide.title}
-                  fill
-                  sizes="(max-width: 896px) 100vw, 896px"
-                  className="object-contain"
-                />
-              ) : (
-                <>
-                  <div className="flex items-center justify-between font-mono text-[11px] opacity-80">
-                    <span>LOOP // PROJECT OVERVIEW</span>
-                    <span className="px-2 py-0.5 border border-white/30">
-                      {activeSlide.tag}
-                    </span>
-                  </div>
-
-                  <div className="my-auto py-3 max-w-2xl space-y-3">
-                    <div
-                      className="inline-block font-mono text-[11px] px-2 py-0.5 font-semibold"
-                      style={{
-                        backgroundColor: activeSlide.accent,
-                        color: activeSlide.accent === "#EAD14E" ? "#12141E" : "#F7F7F5",
-                      }}
-                    >
-                      {activeSlide.kicker}
-                    </div>
-                    <h3 className="font-serif text-xl sm:text-3xl font-semibold leading-tight text-white">
-                      {activeSlide.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-                      {activeSlide.body}
-                    </p>
-
-                    {activeSlide.diagram && (
-                      <svg
-                        viewBox="0 0 560 110"
-                        className="w-full h-auto pt-1"
-                        role="img"
-                        aria-label="Workflow from training manager interviews through formalized review rules to IT implementation and human sign-off"
-                      >
-                        <rect
-                          x="4"
-                          y="18"
-                          width="150"
-                          height="68"
-                          fill="#1E2438"
-                          stroke="#899BB5"
-                          strokeWidth="2"
-                        />
-                        <text
-                          x="79"
-                          y="47"
-                          fill="#F5F5F3"
-                          fontSize="12"
-                          fontFamily="ui-monospace, monospace"
-                          textAnchor="middle"
-                        >
-                          INTERVIEWS
-                        </text>
-                        <text
-                          x="79"
-                          y="67"
-                          fill="#A3B0C7"
-                          fontSize="11"
-                          fontFamily="system-ui, sans-serif"
-                          textAnchor="middle"
-                        >
-                          Training managers
-                        </text>
-                        <line x1="154" y1="52" x2="198" y2="52" stroke="#C83F2D" strokeWidth="3" />
-                        <polygon points="204,52 194,46 194,58" fill="#C83F2D" />
-                        <rect
-                          x="205"
-                          y="18"
-                          width="150"
-                          height="68"
-                          fill="#2A1B1C"
-                          stroke="#C83F2D"
-                          strokeWidth="2"
-                        />
-                        <text
-                          x="280"
-                          y="47"
-                          fill="#F5F5F3"
-                          fontSize="12"
-                          fontFamily="ui-monospace, monospace"
-                          textAnchor="middle"
-                        >
-                          GUIDELINES
-                        </text>
-                        <text
-                          x="280"
-                          y="67"
-                          fill="#F2CAC2"
-                          fontSize="11"
-                          fontFamily="system-ui, sans-serif"
-                          textAnchor="middle"
-                        >
-                          Rules &amp; review specs
-                        </text>
-                        <line x1="355" y1="52" x2="399" y2="52" stroke="#EAD14E" strokeWidth="3" />
-                        <polygon points="405,52 395,46 395,58" fill="#EAD14E" />
-                        <rect
-                          x="406"
-                          y="18"
-                          width="150"
-                          height="68"
-                          fill="#1E2438"
-                          stroke="#EAD14E"
-                          strokeWidth="2"
-                        />
-                        <text
-                          x="481"
-                          y="47"
-                          fill="#EAD14E"
-                          fontSize="12"
-                          fontFamily="ui-monospace, monospace"
-                          textAnchor="middle"
-                        >
-                          IT + STAFF QA
-                        </text>
-                        <text
-                          x="481"
-                          y="67"
-                          fill="#E6E1BA"
-                          fontSize="11"
-                          fontFamily="system-ui, sans-serif"
-                          textAnchor="middle"
-                        >
-                          Verified catalog edits
-                        </text>
-                      </svg>
-                    )}
-
-                    {activeSlide.items && (
-                      <div className="grid grid-cols-3 gap-2.5 pt-2">
-                        {activeSlide.items.map((item) => (
-                          <div key={item.label} className="border border-white/25 bg-white/5 p-2.5">
-                            <div
-                              className="font-serif text-base sm:text-xl font-bold"
-                              style={{ color: item.color }}
-                            >
-                              {item.label}
-                            </div>
-                            <div className="text-[11px] sm:text-xs text-white/75 mt-0.5">
-                              {item.detail}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between text-[11px] font-mono opacity-75">
-                    <span>Reha Tuncer · Digital Learning Hub</span>
-                    <span className="hidden sm:inline">Use ← / → keys or thumbnails below</span>
-                  </div>
-                </>
-              )}
-            </div>
-
-            <div
-              className="px-4 py-3 border-t text-xs flex flex-wrap items-center justify-between gap-2"
-              style={{
-                backgroundColor: "var(--color-bg-secondary)",
-                borderColor: "var(--color-border)",
-                color: "var(--color-text)",
-              }}
-            >
-              <span>{activeSlide.caption}</span>
-              <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
-                Summary cards · drop exported deck PNGs into <code>public/projects/</code> anytime
-              </span>
-            </div>
-          </div>
-
-          {/* Clickable Filmstrip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            {LOOP_SLIDES.map((s, i) => {
-              const active = i === slideIdx;
-              return (
-                <button
-                  key={s.tag}
-                  type="button"
-                  onClick={() => setSlideIdx(i)}
-                  className="text-left p-2.5 rounded-[2px] cursor-pointer transition-colors"
+          {/* Real LOOP Presentation Deck Viewer */}
+          {activeSlide && (
+            <>
+              <div
+                className="rounded-[2px] overflow-hidden"
+                style={{
+                  border: "1.5px solid var(--color-border)",
+                  boxShadow: "var(--shadow-ink)",
+                }}
+              >
+                <div
+                  className="relative aspect-[16/9] w-full"
+                  style={{ backgroundColor: "#12141E" }}
+                >
+                  <Image
+                    src={activeSlide.src}
+                    alt={activeSlide.alt}
+                    fill
+                    sizes="(max-width: 896px) 100vw, 896px"
+                    className="object-contain"
+                  />
+                </div>
+                <div
+                  className="px-4 py-3 border-t text-xs flex flex-wrap items-center justify-between gap-2"
                   style={{
-                    border: active
-                      ? "2px solid var(--color-accent)"
-                      : "1px solid var(--color-rule)",
-                    backgroundColor: active
-                      ? "var(--color-bg-secondary)"
-                      : "var(--color-bg-tertiary)",
+                    backgroundColor: "var(--color-bg-secondary)",
+                    borderColor: "var(--color-border)",
+                    color: "var(--color-text)",
                   }}
                 >
-                  <div className="flex items-center justify-between font-mono text-[11px] mb-1">
-                    <span style={{ color: s.accent === "#EAD14E" ? "#B39914" : s.accent, fontWeight: 700 }}>
-                      {s.tag}
-                    </span>
-                    {active && <span style={{ color: "var(--color-accent)" }}>●</span>}
-                  </div>
-                  <div className="text-xs font-medium truncate text-[var(--color-text)]">
-                    {s.label}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+                  <span>{activeSlide.label}</span>
+                  <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+                    Use ← / → keys or thumbnails below
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                {LOOP_SLIDES.map((s, i) => {
+                  const active = i === slideIdx;
+                  return (
+                    <button
+                      key={s.src}
+                      type="button"
+                      onClick={() => setSlideIdx(i)}
+                      className="text-left p-1.5 rounded-[2px] cursor-pointer transition-colors"
+                      style={{
+                        border: active
+                          ? "2px solid var(--color-accent)"
+                          : "1px solid var(--color-rule)",
+                        backgroundColor: active
+                          ? "var(--color-bg-secondary)"
+                          : "var(--color-bg-tertiary)",
+                      }}
+                    >
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1px] mb-1 bg-[#12141E]">
+                        <Image
+                          src={s.src}
+                          alt={s.alt}
+                          fill
+                          sizes="160px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="font-mono text-[10px] truncate text-[var(--color-text-muted)]">
+                        {String(i + 1).padStart(2, "0")}. {s.label}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </section>
 
-        {/* ── PROJECT 03: BEATREC ── */}
+        {/* ── BEATREC ── */}
         <section id="beatrec" className="space-y-4 pt-10 border-t consul-rule">
-          <span
-            className="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 font-semibold rounded-[2px]"
-            style={{ backgroundColor: "#EAD14E", color: "#141414" }}
-          >
-            Project 03 · DLH AI Academy · Applied ML
-          </span>
-
           <div className="consul-card p-6 space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-2 max-w-2xl">
                 <h2 className="font-serif text-2xl font-semibold text-[var(--color-text)]">
-                  BeatRec — Multi-Embedding Music Recommender
+                  BeatRec: Multi-Embedding Music Recommender
                 </h2>
                 <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                  Compares 9 Sentence-Transformer embedding models (MiniLM, MPNet, BAAI, ColBERT)
-                  with real-time like/dislike track replacement, mood/mainstream/diversity sliders,
-                  and an analytics dashboard measuring accuracy, diversity, and serendipity.
+                  Course project from the DLH AI Academy comparing 9 Sentence-Transformer embedding
+                  models (MiniLM, MPNet, BAAI, ColBERT) for music recommendations, with real-time
+                  like/dislike track replacement, mood/mainstream/diversity sliders, and an
+                  analytics dashboard measuring accuracy, diversity, and serendipity.
                 </p>
               </div>
-              <span
-                className="font-mono text-[11px] px-2.5 py-1 border-[1.5px] rounded-[2px] shrink-0"
-                style={{
-                  borderColor: "var(--color-accent)",
-                  color: "var(--color-accent)",
-                  backgroundColor: "var(--color-bg-tertiary)",
-                }}
-              >
-                Revival Roadmap (rehapi)
-              </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               {[
                 { label: "Models", value: "9", sub: "Embedding spaces" },
                 { label: "Runtime RAM", value: "~150 MB", sub: "2-model LRU cache" },
-                { label: "Stack", value: "Flask + ML", sub: "Docker · NumPy" },
+                { label: "Stack", value: "Flask + ML", sub: "Docker, NumPy" },
                 { label: "Next Host", value: "rehapi", sub: "Precomputed vectors" },
               ].map((stat) => (
                 <div

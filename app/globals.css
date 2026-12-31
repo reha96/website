@@ -62,9 +62,24 @@
   --shadow-ink-hover:        6px 6px 0px #EAD14E;
 }
 
-/* Smooth scrolling for anchor links (TOC sidebar) */
+/* Smooth scrolling for anchor links (TOC sidebar) and viewport-level color-scheme */
+:root {
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root.dark {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 body {

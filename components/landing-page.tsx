@@ -3,44 +3,40 @@ import Link from "next/link";
 
 const WORK_CARDS = [
   {
-    badge: "[01] ECONOMICA · 2024",
-    badgeStyle: { backgroundColor: "#4E587F", color: "#F7F7F5" },
+    venue: "Economica, 2024",
     meta: "Published",
     title: "Revealed Preference & Observed Heterogeneity",
     description:
-      "Non-parametric methodology turning unobserved taste variation into testable household preference bounds.",
-    authors: "w/ L. Cherchye, D. Saelens",
+      "Non-parametric method for testing household preference bounds under observed heterogeneity.",
+    authors: "L. Cherchye, D. Saelens, R. Tuncer",
     href: "/academic#paper1",
   },
   {
-    badge: "[02] BEHAVIOUR & IT · 2023",
-    badgeStyle: { backgroundColor: "#C83F2D", color: "#F7F7F5" },
+    venue: "Behaviour & IT, 2023",
     meta: "+ Working Paper",
     title: "Scarcity Timers & Autoplay Defaults",
     description:
-      "Controlled online experiments testing e-commerce countdown cues and video autoplay self-control.",
+      "Online experiments measuring how countdown timers and video autoplay affect user behavior and experience.",
     authors: "w/ A. Sergeeva, K. Bongard-Blanchy, V. Koenig",
     href: "/academic#paper2",
   },
   {
-    badge: "[03] WORKING PAPERS",
-    badgeStyle: { backgroundColor: "#EAD14E", color: "#141414" },
+    venue: "Working Papers",
     meta: "2 Field Studies",
     title: "Referral Networks & Social Class Bias",
     description:
-      "Lab-in-the-field evidence on peer skill identification, network segregation, and socioeconomic barriers.",
+      "Lab-in-the-field experiments on peer skill identification, network segregation, and socioeconomic barriers.",
     authors: "w/ J. Díaz, M. Muñoz-Herrera, E. Reuben",
     href: "/academic#paper4",
   },
   {
-    badge: "[04] APPLIED BUILDS",
-    badgeStyle: { backgroundColor: "var(--color-text)", color: "var(--color-bg)" },
+    venue: "Projects",
     meta: "Open /projects →",
     metaAccent: true,
     title: "CDEL, LOOP & BeatRec",
     description:
-      "Bilingual NGO web platform overhaul, AI course-catalog review tool across 800+ offers, and multi-embedding music recommender.",
-    authors: "Web UX · Human-Centered AI · ML",
+      "Bilingual NGO website redesign, AI course-catalog review tool for DLH, and a multi-embedding music recommender.",
+    authors: "Web, AI, Machine Learning",
     href: "/projects",
   },
 ] as const;
@@ -74,30 +70,12 @@ export default function LandingPage() {
                 style={{ backgroundColor: "#EAD14E" }}
               />
             </div>
-            <p className="mt-2.5 font-mono text-[11px] tracking-wider uppercase text-[var(--color-text-muted)]">
-              FIG 01. — Esch-sur-Alzette, Luxembourg
-            </p>
           </div>
 
           {/* Bio */}
           <div className="flex-1 min-w-0 space-y-5">
-            <div
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 border-[1.5px] rounded-[2px]"
-              style={{
-                borderColor: "var(--color-border)",
-                backgroundColor: "var(--color-bg-tertiary)",
-                color: "var(--color-text)",
-              }}
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full shrink-0"
-                style={{ backgroundColor: "var(--color-accent)" }}
-              />
-              Behavioral Economics · HCI · Applied AI &amp; Web
-            </div>
-
             <h1 className="font-serif text-3xl md:text-4xl font-semibold leading-tight tracking-tight text-[var(--color-text)]">
-              Studying how digital interfaces steer human choices — and building better ones.
+              Applied economist working on data, AI, and web tools.
             </h1>
 
             <p className="text-[var(--color-text-secondary)] leading-relaxed">
@@ -105,28 +83,32 @@ export default function LandingPage() {
               <strong className="font-semibold text-[var(--color-text)]">
                 University of Luxembourg
               </strong>{" "}
-              (2021–2025), building custom web and lab-in-the-field experiments across five
-              studies on interface nudges, scarcity timers, autoplay defaults, and social referral
-              networks, while teaching <em>Introduction to Human-Computer Interaction</em>.
+              (2021–2025), working across Economics and the Human-Computer Interaction research
+              group. Across 5 research projects, 2 of them published, I worked with web,
+              administrative, and survey data, ran A/B and user tests, and taught{" "}
+              <em>Introduction to Human-Computer Interaction</em>.
             </p>
 
             <p className="text-[var(--color-text-secondary)] leading-relaxed">
-              I completed the{" "}
+              After completing the first cohort of the{" "}
               <strong className="font-semibold text-[var(--color-text)]">AI Academy</strong> at
               the{" "}
               <strong className="font-semibold text-[var(--color-text)]">
                 Digital Learning Hub (DLH)
-              </strong>{" "}
-              and served there as{" "}
+              </strong>
+              , I worked there as{" "}
               <strong className="font-semibold text-[var(--color-text)]">
                 Pedagogical Lead in AI &amp; ML
-              </strong>{" "}
-              — mentoring adult learners, leading the{" "}
+              </strong>
+              , updating curricula, running workshops, and mentoring learners. I also led a
+              3-developer team on{" "}
               <strong className="font-semibold text-[var(--color-text)]">LOOP</strong> (
-              <em>Learning Offer Optimization Platform</em>) team to clarify over 800 course
-              offerings, and leading the bilingual website redesign for{" "}
-              <strong className="font-semibold text-[var(--color-text)]">CDEL</strong> (
-              <em>Chaîne de l&apos;Espoir Luxembourg</em>).
+              <em>Learning Offer Optimization Platform</em>), an AI tool that helps DLH staff review
+              and improve over 800 course offers. Outside work, I volunteer with{" "}
+              <strong className="font-semibold text-[var(--color-text)]">
+                Chaîne de l&apos;Espoir Luxembourg (CDEL)
+              </strong>
+              , redesigning their bilingual website.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -150,7 +132,7 @@ export default function LandingPage() {
               >
                 View Projects
               </Link>
-              <Link
+              <a
                 href="/CV_RT.pdf"
                 className="consul-btn inline-flex items-center px-4 py-2.5 text-sm font-medium"
                 style={{
@@ -159,7 +141,7 @@ export default function LandingPage() {
                 }}
               >
                 Academic CV
-              </Link>
+              </a>
             </div>
           </div>
         </section>
@@ -187,12 +169,9 @@ export default function LandingPage() {
                 className="consul-card consul-card-hover p-5 flex flex-col justify-between gap-4 block"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] mb-3">
-                    <span
-                      className="px-2 py-0.5 font-semibold tracking-wide rounded-[2px]"
-                      style={card.badgeStyle}
-                    >
-                      {card.badge}
+                  <div className="flex items-center justify-between gap-2 font-mono text-xs mb-3">
+                    <span className="font-medium text-[var(--color-text-muted)]">
+                      {card.venue}
                     </span>
                     <span
                       className="shrink-0"
@@ -221,10 +200,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ── Writing & Field Notes ── */}
+        {/* ── Writing & Notes ── */}
         <section className="pt-8 border-t consul-rule space-y-5">
           <h2 className="font-serif text-2xl font-semibold text-[var(--color-text)]">
-            Writing &amp; Field Notes
+            Writing &amp; Notes
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <Link
@@ -240,8 +219,7 @@ export default function LandingPage() {
                 </span>
               </div>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                Essays and practical guides on academic research workflows, web engineering, and
-                applied AI.
+                Notes and guides on research workflows, web development, and applied AI.
               </p>
             </Link>
             <Link
@@ -257,14 +235,13 @@ export default function LandingPage() {
                 </span>
               </div>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                Short notes on causal inference in Python, privacy-first local AI tools, web
-                automation, and design.
+                Short notes on Python, data analysis, local AI tools, and web development.
               </p>
             </Link>
           </div>
         </section>
 
-        {/* ── Option A: Quiet Editorial Colophon ── */}
+        {/* ── Quiet Editorial Colophon ── */}
         <section
           aria-label="Research groups, supervision, and co-authors"
           className="border-t border-b consul-rule p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 text-xs leading-relaxed"
@@ -275,7 +252,17 @@ export default function LandingPage() {
               Research Groups &amp; Institutions
             </h2>
             <p className="text-[var(--color-text-secondary)]">
-              Work conducted alongside the{" "}
+              Work conducted with the{" "}
+              <a
+                href="https://hci.uni.lu/reha-tuncer/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-[var(--color-accent)] transition-colors"
+                style={{ color: "var(--color-link)" }}
+              >
+                University of Luxembourg
+              </a>{" "}
+              (
               <a
                 href="https://hci.uni.lu/"
                 target="_blank"
@@ -284,8 +271,8 @@ export default function LandingPage() {
                 style={{ color: "var(--color-link)" }}
               >
                 HCI Research Group
-              </a>
-              ,{" "}
+              </a>{" "}
+              and{" "}
               <a
                 href="https://www.uni.lu/fdef-en/research-departments/department-of-economics-and-management/"
                 target="_blank"
@@ -293,9 +280,9 @@ export default function LandingPage() {
                 className="underline underline-offset-2 hover:text-[var(--color-accent)] transition-colors"
                 style={{ color: "var(--color-link)" }}
               >
-                FDEF (Uni.lu)
+                FDEF
               </a>
-              ,{" "}
+              ),{" "}
               <a
                 href="https://www.liser.lu/"
                 target="_blank"
@@ -305,7 +292,7 @@ export default function LandingPage() {
               >
                 LISER
               </a>
-              , and{" "}
+              , and the{" "}
               <a
                 href="https://www.dlh.lu/"
                 target="_blank"

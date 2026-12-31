@@ -4,7 +4,7 @@ import path from "path";
 import MarkdownRenderer from "@/components/markdown-renderer";
 
 export const metadata: Metadata = {
-  title: "About — Reha Tuncer",
+  title: "About | Reha Tuncer",
   description: "Disclosures and information about this site",
   alternates: { canonical: "/about" },
 };

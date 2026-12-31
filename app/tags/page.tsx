@@ -4,7 +4,7 @@ import { getAllTags } from "@/lib/tags";
 import { isPaperTag, getPaperAnchor } from "@/lib/paper-tags";
 
 export const metadata: Metadata = {
-  title: "Tags — Reha Tuncer",
+  title: "Tags | Reha Tuncer",
   description: "Browse all tags used across blog posts and TILs",
   alternates: { canonical: "/tags" },
 };

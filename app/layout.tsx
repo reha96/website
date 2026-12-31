@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.rehatuncer.com'),
   title: 'Reha Tuncer',
-  description: 'Economist & applied AI/UX builder — behavioral economics, human-computer interaction, and digital transformation in Luxembourg.',
+  description: 'Applied economist working on data, AI, and web tools in Luxembourg.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
@@ -36,10 +36,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
-        {/* Apply saved/system theme before first paint to avoid light-mode flash */}
+        <meta name="color-scheme" content="light dark" />
+        {/* Apply saved/system theme and color-scheme before first paint to avoid flash */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("theme");var m=document.querySelector('meta[name="color-scheme"]');if(t==="dark"||t==="light"){if(m)m.setAttribute("content",t);document.documentElement.classList.toggle("dark",t==="dark");}else{if(m)m.setAttribute("content","light dark");document.documentElement.classList.toggle("dark",window.matchMedia("(prefers-color-scheme: dark)").matches);}}catch(e){}})();`,
           }}
         />
       </head>

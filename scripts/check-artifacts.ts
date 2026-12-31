@@ -206,14 +206,38 @@ const strayTagPages = [...actualTagUrls].filter((u) => !expectedTagUrls.has(u));
 if (missingTagPages.length > 0) fail(`tags with no generated page: ${missingTagPages.join(", ")}`);
 if (strayTagPages.length > 0) fail(`tag pages with no source tag: ${strayTagPages.join(", ")}`);
 
-// ── 6. robots.txt and .txt payloads ─────────────────────────
-if (!fs.existsSync(path.join(OUT_DIR, "robots.txt"))) {
+// ── 6. robots.txt and RSC .txt noindex guards ───────────────
+const robotsPath = path.join(OUT_DIR, "robots.txt");
+if (!fs.existsSync(robotsPath)) {
   fail("out/robots.txt is missing");
+} else {
+  const robotsTxt = fs.readFileSync(robotsPath, "utf-8");
+  if (!/Disallow:\s*\/\*\.txt\$/m.test(robotsTxt)) {
+    fail("out/robots.txt must disallow /*.txt$ so crawlers skip Next.js RSC payloads");
+  }
 }
-const strayTxt = allFiles
-  .filter((f) => f.endsWith(".txt") && path.basename(f) !== "robots.txt")
-  .map(rel);
-if (strayTxt.length > 0) fail(`RSC .txt payloads not deleted: ${strayTxt.join(", ")}`);
+const vercelConfigPath = path.join(process.cwd(), "vercel.json");
+if (!fs.existsSync(vercelConfigPath)) {
+  fail("vercel.json is missing");
+} else {
+  const vercelCfg = JSON.parse(fs.readFileSync(vercelConfigPath, "utf-8")) as {
+    headers?: { source?: string; headers?: { key?: string; value?: string }[] }[];
+  };
+  const hasTxtNoindex = (vercelCfg.headers ?? []).some(
+    (rule) =>
+      typeof rule.source === "string" &&
+      rule.source.includes(".txt") &&
+      (rule.headers ?? []).some(
+        (h) =>
+          h.key?.toLowerCase() === "x-robots-tag" &&
+          typeof h.value === "string" &&
+          h.value.toLowerCase().includes("noindex")
+      )
+  );
+  if (!hasTxtNoindex) {
+    fail("vercel.json must send X-Robots-Tag: noindex on *.txt RSC payloads");
+  }
+}
 
 if (failures.length > 0) {
   console.error(`  Artifact check: FAILED (${failures.length})`);

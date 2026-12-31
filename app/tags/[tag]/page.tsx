@@ -27,11 +27,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const decodedTag = decodeURIComponent(rawTag);
 
   if (!/^[\w\s#/-]+$/.test(decodedTag)) {
-    return { title: "Tags — Reha Tuncer", description: "Browse all tags" };
+    return { title: "Tags | Reha Tuncer", description: "Browse all tags" };
   }
 
   return {
-    title: `#${decodedTag} — Reha Tuncer`,
+    title: `#${decodedTag} | Reha Tuncer`,
     description: `Browse items tagged with "${decodedTag}"`,
     alternates: { canonical: `/tags/${encodeURIComponent(decodedTag.toLowerCase())}` },
   };

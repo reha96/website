@@ -3,8 +3,8 @@ import BlogIndexClient from "@/components/blog-index-client";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog — Reha Tuncer",
-  description: "Essays and practical guides on research workflows, web engineering, and applied AI.",
+  title: "Blog | Reha Tuncer",
+  description: "Notes and guides on research workflows, web development, and applied AI.",
   alternates: { canonical: "/blog" },
 };
 

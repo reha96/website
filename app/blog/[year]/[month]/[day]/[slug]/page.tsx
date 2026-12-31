@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     if (!post) return { title: "Post Not Found" };
 
     return {
-      title: `${post.title} — Reha Tuncer`,
+      title: `${post.title} | Reha Tuncer`,
       description: post.excerpt || `Blog post about ${post.topic}: ${post.title}`,
       alternates: { canonical: `/blog/${post.year}/${post.month}/${post.day}/${post.slug}` },
     };

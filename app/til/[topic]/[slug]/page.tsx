@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!til) return { title: "TIL Not Found" };
 
   return {
-    title: `${til.title} — TIL — Reha Tuncer`,
+    title: `${til.title} | TIL | Reha Tuncer`,
     description: til.excerpt,
     alternates: { canonical: `/til/${topic}/${slug}` },
   };
