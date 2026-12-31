@@ -9,12 +9,24 @@ interface LoopSlide {
   label: string;
 }
 
-/**
- * Real exported slide images from Reha's LOOP presentation deck.
- * Populated from the copy repo once exported into public/projects/loop/.
- */
-const LOOP_SLIDES: LoopSlide[] = [];
-const LOOP_DECK_PDF: string | null = null;
+const LOOP_SLIDES: LoopSlide[] = [
+  { src: "/projects/loop/slide-01.webp", alt: "LOOP title slide: Learning Offer Optimization Platform", label: "Title" },
+  { src: "/projects/loop/slide-02.webp", alt: "Team Members and Individual Contributions", label: "Team & Roles" },
+  { src: "/projects/loop/slide-03.webp", alt: "Project Overview and Scope", label: "Overview & Scope" },
+  { src: "/projects/loop/slide-04.webp", alt: "Problem Statement and Objectives", label: "Problem & Objectives" },
+  { src: "/projects/loop/slide-05.webp", alt: "Proposed Solution and Key Features", label: "Solution & Features" },
+  { src: "/projects/loop/slide-06.webp", alt: "Requirements and Analysis", label: "Requirements" },
+  { src: "/projects/loop/slide-07.webp", alt: "System Design and Architecture", label: "Architecture" },
+  { src: "/projects/loop/slide-08.webp", alt: "Technology Stack", label: "Tech Stack" },
+  { src: "/projects/loop/slide-09.webp", alt: "Implementation: Six Weekly Cycles", label: "Six Weekly Cycles" },
+  { src: "/projects/loop/slide-10.webp", alt: "Implementation: How We Worked", label: "How We Worked" },
+  { src: "/projects/loop/slide-11.webp", alt: "Testing across local, GitHub, and live environments", label: "Testing" },
+  { src: "/projects/loop/slide-12.webp", alt: "Live Demo walkthrough", label: "Live Demo" },
+  { src: "/projects/loop/slide-13.webp", alt: "Results across 843 courses and 6 LLMs", label: "Results" },
+  { src: "/projects/loop/slide-14.webp", alt: "Conclusion and Future Work", label: "Conclusion" },
+  { src: "/projects/loop/slide-15.webp", alt: "Closing slide: AI Academy first cohort", label: "Closing" },
+];
+const LOOP_DECK_PDF = "/projects/loop/loop-presentation.pdf";
 
 export default function ProjectsClient() {
   const [split, setSplit] = useState(50);
@@ -282,8 +294,8 @@ export default function ProjectsClient() {
                 Role &amp; Team
               </div>
               <p className="text-[var(--color-text-secondary)]">
-                Project lead for a 3-developer team under advisor Nicolas Guelfi at DLH (Oct–Dec
-                2026), working between training managers and IT.
+                Project lead and lead developer for a 3-person team under advisor Nicolas Guelfi at
+                DLH (Oct–Dec 2026), working between training managers and IT.
               </p>
             </div>
             <div className="space-y-1 text-xs leading-relaxed">
@@ -294,9 +306,9 @@ export default function ProjectsClient() {
                 Scope
               </div>
               <p className="text-[var(--color-text-secondary)]">
-                Interviewed DLH training managers and turned their quality criteria into structured
-                validation rules covering over{" "}
-                <strong className="text-[var(--color-text)]">800 course offers</strong>.
+                Interviewed DLH training managers and turned their writing standards into 39
+                quality criteria covering{" "}
+                <strong className="text-[var(--color-text)]">843 courses in scope</strong>.
               </p>
             </div>
             <div className="space-y-1 text-xs leading-relaxed">
@@ -304,8 +316,8 @@ export default function ProjectsClient() {
                 Workflow
               </div>
               <p className="text-[var(--color-text-secondary)]">
-                Automated Odoo data workflows with deterministic rules, LLMs, and RAG so staff can
-                review and verify suggested course rewrites.
+                Automated anonymized Odoo CSV imports into PostgreSQL with deterministic rules and
+                LLMs so staff can review and verify suggested course rewrites.
               </p>
             </div>
           </div>
@@ -322,7 +334,7 @@ export default function ProjectsClient() {
               >
                 <div
                   className="relative aspect-[16/9] w-full"
-                  style={{ backgroundColor: "#12141E" }}
+                  style={{ backgroundColor: "#FFFFFF" }}
                 >
                   <Image
                     src={activeSlide.src}
@@ -340,14 +352,17 @@ export default function ProjectsClient() {
                     color: "var(--color-text)",
                   }}
                 >
-                  <span>{activeSlide.label}</span>
+                  <span>
+                    {String(slideIdx + 1).padStart(2, "0")} / {String(LOOP_SLIDES.length).padStart(2, "0")}:{" "}
+                    {activeSlide.label}
+                  </span>
                   <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
                     Use ← / → keys or thumbnails below
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 {LOOP_SLIDES.map((s, i) => {
                   const active = i === slideIdx;
                   return (
@@ -365,7 +380,7 @@ export default function ProjectsClient() {
                           : "var(--color-bg-tertiary)",
                       }}
                     >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1px] mb-1 bg-[#12141E]">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1px] mb-1 bg-white">
                         <Image
                           src={s.src}
                           alt={s.alt}

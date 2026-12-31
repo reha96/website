@@ -101,7 +101,7 @@ export default function LandingPage() {
                 Pedagogical Lead in AI &amp; ML
               </strong>
               , updating curricula, running workshops, and mentoring learners. I also led a
-              3-developer team on{" "}
+              3-person team on{" "}
               <strong className="font-semibold text-[var(--color-text)]">LOOP</strong> (
               <em>Learning Offer Optimization Platform</em>), an AI tool that helps DLH staff review
               and improve over 800 course offers. Outside work, I volunteer with{" "}
