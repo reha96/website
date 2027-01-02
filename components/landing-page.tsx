@@ -51,10 +51,10 @@ export default function LandingPage() {
           <div className="w-56 sm:w-64 md:w-2/5 max-w-[260px] shrink-0">
             <div className="consul-card p-2 relative">
               <Image
-                src="/new_pp.png"
+                src="/new_pp.webp"
                 alt="Reha Tuncer"
-                width={400}
-                height={400}
+                width={755}
+                height={633}
                 className="w-full h-auto rounded-[2px] block"
                 priority
               />
